@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIME MACHINE ⏳</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #493447, #171923 75%);
+    color: #f7d0df;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 35px 18px;
+}
+
+.container {
+    max-width: 550px;
+    margin: auto;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    letter-spacing: 2px;
+    font-size: 35px;
+}
+
+.subtitle {
+    color: #d9b4c5;
+    line-height: 2;
+}
+
+.panel {
+    margin-top: 30px;
+    padding: 25px 18px;
+    border: 1px solid #bd8ba8;
+    background: rgba(230,170,200,.10);
+    border-radius: 22px;
+    box-shadow: 0 0 25px rgba(230,170,200,.12);
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    margin: 13px 0;
+    border: 1px solid #d8a8bf;
+    border-radius: 15px;
+    background: rgba(235,180,205,.13);
+    color: #ffe0ed;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:active {
+    background: rgba(235,180,205,.3);
+}
+
+.small {
+    font-size: 12px;
+    color: #c99ab1;
+}
+
+.hidden {
+    display: none;
+}
+
+#result {
+    line-height: 2.1;
+    font-size: 16px;
+}
+
+.back {
+    margin-top: 30px;
+    background: transparent;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div id="home">
+    <div class="small">SYSTEM ONLINE... تقريباً</div>
+    <h1>TIME MACHINE ⏳</h1>
+    <p class="subtitle">
+        تحذير: الآلة فيها خلل!<br>
+        قد يتم نقلك إلى زمن غير متوقع.
+    </p>
+
+    <div class="panel">
+        <p>هل تجرؤ على المحاولة؟</p>
+        <button onclick="start()">ابدأ الرحلة</button>
+    </div>
+</div>
+
+<div id="journey" class="hidden">
+    <h1>اختر وجهتك 🕰️</h1>
+    <p class="subtitle">الآلة تنتظر اختيارك...</p>
+
+    <div class="panel">
+        <button onclick="travel(0)">🕰️ أول يوم</button>
+        <button onclick="travel(1)">🪐 عالم موازي</button>
+        <button onclick="travel(2)">⏳ المستقبل</button>
+        <button onclick="travel(3)">❓ زمن مجهول</button>
+    </div>
+</div>
+
+<div id="scene" class="hidden">
+    <div class="small">TIME MACHINE — ERROR DETECTED</div>
+    <h1 id="sceneTitle"></h1>
+    <div class="panel">
+        <p id="sceneText"></p>
+        <div id="choices"></div>
+        <p id="result"></p>
+        <button id="again" class="hidden" onclick="showDestinations()">
+            رحلة ثانية ↻
+        </button>
+    </div>
+</div>
+
+<button class="back" onclick="location.href='index.html'">
+    العودة إلى الصفحة الرئيسية
+</button>
+
+</div>
+
+<script>
+const destinations = [
+    {
+        title: "🕰️ أول يوم",
+        text: "الآلة رجعتك لأول يوم عرفتوا فيه بعض... لو قدرت ترجع، شو أول شيء بتعمله؟",
+        choices: [
+            "أعيش اللحظة مرة ثانية",
+            "أغيّر أول كلمة قلتها",
+            "أترك كل شيء مثل ما كان"
+        ],
+        endings: [
+            "تم تسجيل الرحلة! الآلة تقول إن بعض اللحظات تستحق أن تُعاش مرة ثانية.",
+            "ERROR! حتى الآلة مش عارفة إذا كان التغيير رح يحسّن القصة 😂",
+            "تم حفظ الاختيار. أحياناً ترك الأشياء كما حدثت هو الخيار الأغرب."
+        ]
+    },
+    {
+        title: "🪐 عالم موازي",
+        text: "تخيّل عالماً ما التقيتوا فيه أبداً... شو بتختار؟",
+        choices: [
+            "أكتشف عالماً جديداً",
+            "أبحث عن مغامرة مختلفة",
+            "أرجع لعالمي الحالي"
+        ],
+        endings: [
+            "تم فتح بوابة لعالم جديد! شو مخبّي يا ترى؟",
+            "الآلة ضاعت بين الأكوان... يا ساتر 😂",
+            "تمت العودة. يبدو أن الرحلة انتهت هنا."
+        ]
+    },
+    {
+        title: "⏳ المستقبل",
+        text: "الآلة أظهرت لك نافذة على المستقبل... شو حاب تعرف؟",
+        choices: [
+            "شو المفاجآت اللي تنتظرني؟",
+            "شو الأشياء اللي رح تتغير؟",
+            "أترك المستقبل يفاجئني"
+        ],
+        endings: [
+            "النتيجة غير معروفة... المستقبل يحب المفاجآت!",
+            "تم اكتشاف تغييرات كثيرة، لكن الآلة رفضت تحكي 😂",
+            "اختيار حكيم! مش كل شيء لازم نعرفه من قبل."
+        ]
+    },
+    {
+        title: "❓ زمن مجهول",
+        text: "الآلة اختارت لك زمناً غريباً... ما عندك أي فكرة وين وصلت!",
+        choices: [
+            "أستكشف المكان",
+            "أحاول أصلح الآلة",
+            "أضغط كل الأزرار"
+        ],
+        endings: [
+            "تم اكتشاف منطقة مجهولة! مغامرة جديدة بدأت.",
+            "جاري الإصلاح... لحظة، مين فكّ البراغي؟",
+            "ERROR 404: الزمن غير موجود 😭"
+        ]
+    }
+];
+
+function start() {
+    document.getElementById("home").classList.add("hidden");
+    showDestinations();
+}
+
+function showDestinations() {
+    document.getElementById("journey").classList.remove("hidden");
+    document.getElementById("scene").classList.add("hidden");
+}
+
+function travel(index) {
+    const item = destinations[index];
+
+    document.getElementById("journey").classList.add("hidden");
+    document.getElementById("scene").classList.remove("hidden");
+
+    document.getElementById("sceneTitle").textContent = item.title;
+    document.getElementById("sceneText").textContent = item.text;
+    document.getElementById("result").textContent = "";
+    document.getElementById("again").classList.add("hidden");
+
+    const choices = document.getElementById("choices");
+    choices.innerHTML = "";
+
+    item.choices.forEach((choice, i) => {
+        const button = document.createElement("button");
+        button.textContent = choice;
+
+        button.onclick = () => {
+            choices.innerHTML = "";
+            document.getElementById("result").textContent =
+                item.endings[i];
+            document.getElementById("again").classList.remove("hidden");
+        };
+
+        choices.appendChild(button);
+    });
+}
+</script>
+</body>
+</html>
